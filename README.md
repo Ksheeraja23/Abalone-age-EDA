@@ -1,6 +1,6 @@
-Abalone Age Prediction – Exploratory Data Analysis
+# Abalone Age Prediction – Exploratory Data Analysis
 
-1. Project Overview
+## 1. Project Overview
 
 This project focuses on performing Exploratory Data Analysis (EDA) on the Abalone dataset using Python.
 
@@ -8,68 +8,66 @@ The objective is to investigate the physical characteristics of abalones, unders
 
 Abalone age is estimated using the number of rings in its shell. The dataset documentation specifies the following calculation:
 
-Estimated Age = Number of Rings + 1.5 years
+**Estimated Age = Number of Rings + 1.5 years**
 
 The analysis explores how physical measurements such as length, diameter, height and weight relate to the estimated age of abalones.
 
-2. Dataset Information
+## 2. Dataset Information
 
-Dataset: Abalone Dataset
-Source: UCI Machine Learning Repository
-Link: https://archive.ics.uci.edu/dataset/1/abalone
+- **Dataset:** Abalone Dataset
+- **Source:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/1/abalone)
+- **Observations:** 4,177
+- **Original Features:** 9
+- **Derived Features:** 1 (`Age`)
 
-The dataset contains 4,177 observations and nine original variables.
+### Dataset Features
 
-Dataset Features
+| Feature | Description |
+|---|---|
+| Sex | Male (M), Female (F), or Infant (I) |
+| Length | Longest shell measurement (mm) |
+| Diameter | Diameter measurement (mm) |
+| Height | Height measurement (mm) |
+| Whole weight | Whole abalone weight (g) |
+| Shucked weight | Weight of meat (g) |
+| Viscera weight | Weight of gut after bleeding (g) |
+| Shell weight | Weight after being dried (g) |
+| Rings | Number of shell rings |
+| Age | Estimated age in years (Rings + 1.5) |
 
-Feature| Description
-Sex| Sex category: Male (M), Female (F), or Infant (I)
-Length| Longest shell measurement (mm)
-Diameter| Diameter measurement (mm)
-Height| Height measurement (mm)
-Whole weight| Whole abalone weight (g)
-Shucked weight| Weight of meat (g)
-Viscera weight| Weight of gut after bleeding (g)
-Shell weight| Weight after being dried (g)
-Rings| Number of shell rings
+## 3. Tools and Technologies
 
-An additional feature, "Age", was derived from "Rings" using the documented age-estimation formula.
+- **Python:** Primary programming language.
+- **JupyterLab:** Development environment.
+- **Pandas:** Data manipulation and analysis.
+- **NumPy:** Numerical computations.
+- **Matplotlib:** Data visualisation.
+- **Seaborn:** Statistical visualisation.
 
-3. Tools and Technologies
+## 4. Project Workflow
 
-The following tools and Python libraries were used:
-
-- Python: Primary programming language.
-- JupyterLab: Development environment.
-- Pandas: Data manipulation and analysis.
-- NumPy: Numerical computations.
-- Matplotlib: Data visualisation.
-- Seaborn: Statistical visualisation.
-
-4. Project Workflow
-
-4.1 Initial Data Inspection
+### 4.1 Initial Data Inspection
 
 - Loaded the dataset into a Pandas DataFrame.
 - Examined the first few observations.
-- Checked the dataset dimensions and column names.
+- Checked dataset dimensions and column names.
 - Inspected data types and descriptive statistics.
 - Checked for missing values and duplicate observations.
 
-4.2 Data Preparation
+### 4.2 Data Preparation
 
-- Examined the categorical and numerical variables.
-- Created a derived "Age" column using the formula "Rings + 1.5".
-- Retained the original "Rings" column for reference.
-- Investigated the overall completeness and structure of the dataset.
+- Examined categorical and numerical variables.
+- Created a derived `Age` column using the formula `Rings + 1.5`.
+- Retained the original `Rings` column.
+- Investigated the completeness and structure of the dataset.
 
-4.3 Univariate Analysis
+### 4.3 Univariate Analysis
 
 Examined individual numerical variables to understand their distributions and statistical properties.
 
 The analysis included:
 
-- Descriptive statistics such as mean, median, standard deviation, minimum and maximum values.
+- Descriptive statistics, including mean, median, standard deviation, minimum and maximum values.
 - Histograms to examine distributions.
 - Skewness calculations to identify distribution asymmetry.
 - Boxplots to visualise spread and potential outliers.
@@ -86,9 +84,9 @@ Variables examined:
 - Shell weight
 - Rings
 
-4.4 Categorical Analysis
+### 4.4 Categorical Analysis
 
-Explored the categorical variable "Sex" to understand the composition of the dataset.
+Explored the categorical variable `Sex` to understand the composition of the dataset.
 
 The analysis included:
 
@@ -97,7 +95,7 @@ The analysis included:
 - Boxplots comparing ring distributions across categories.
 - Boxplots comparing whole weight across categories.
 
-4.5 Bivariate Analysis
+### 4.5 Bivariate Analysis
 
 Investigated relationships between physical measurements and the number of shell rings.
 
@@ -113,7 +111,7 @@ Scatter plots were created to examine:
 
 The visualisations were used to identify positive associations, distribution patterns and potential relationships between physical characteristics and estimated age.
 
-4.6 Correlation Analysis
+### 4.6 Correlation Analysis
 
 Used Pearson correlation to investigate the strength and direction of linear relationships between numerical variables.
 
@@ -124,9 +122,9 @@ The analysis included:
 - Identifying variables with stronger relationships to ring count.
 - Examining high correlations between physical measurements and potential multicollinearity.
 
-4.7 Estimated Age Analysis
+### 4.7 Estimated Age Analysis
 
-Created and explored the derived "Age" variable to interpret the findings in years.
+Created and explored the derived `Age` variable to interpret findings in years.
 
 The analysis included:
 
@@ -136,7 +134,7 @@ The analysis included:
 - Comparing estimated age distributions across sex categories.
 - Investigating the relationship between shell weight and estimated age.
 
-4.8 Data Quality and Outlier Investigation
+### 4.8 Data Quality and Outlier Investigation
 
 Investigated potential data-quality issues using statistical methods and individual observations.
 
@@ -150,7 +148,7 @@ The analysis included:
 
 No observations were automatically removed during this analysis.
 
-5. Key Findings
+## 5. Key Findings
 
 The exploratory analysis identified several notable patterns:
 
@@ -165,7 +163,7 @@ The exploratory analysis identified several notable patterns:
 - Infant abalones generally have lower ring counts and substantially lower whole weights than adult abalones.
 - Potential data-quality concerns were identified in the Height variable, including two zero values and two unusually high measurements.
 
-6. Data Quality Considerations and Limitations
+## 6. Data Quality Considerations and Limitations
 
 Although the dataset contains no missing values or duplicate observations, further investigation identified some unusual measurements.
 
@@ -173,11 +171,11 @@ Two observations have a height of zero, which is physically implausible for an a
 
 These observations were retained because their validity could not be confirmed from the available data.
 
-Additionally, the estimated age is derived from shell ring count rather than directly measured chronological age. Therefore, it should be interpreted as an estimate.
+Additionally, estimated age is derived from shell ring count rather than directly measured chronological age. Therefore, it should be interpreted as an estimate.
 
 Pearson correlation measures linear relationships and does not establish causation. Similarly, statistical outliers identified through the IQR method are not necessarily erroneous observations.
 
-7. Conclusion
+## 7. Conclusion
 
 This project explored the Abalone dataset through univariate, categorical, bivariate and correlation analysis.
 
@@ -185,7 +183,7 @@ The analysis identified patterns in physical measurements, estimated age distrib
 
 The findings provide a foundation for understanding the dataset and identifying relevant considerations for future predictive modelling.
 
-8. Future Work
+## 8. Future Work
 
 Potential extensions of this project include:
 
@@ -195,19 +193,19 @@ Potential extensions of this project include:
 - Evaluating model performance and prediction errors.
 - Examining the impact of unusual observations on predictive performance.
 
-9. Repository Contents
+## 9. Repository Contents
 
-- "abalone_age_eda.ipynb" – Jupyter Notebook containing the exploratory data analysis, visualisations and findings.
-- "README.md" – Project documentation.
+- `abalone_age_eda.ipynb` – Jupyter Notebook containing the exploratory data analysis, visualisations and findings.
+- `README.md` – Project documentation.
 
-10. Acknowledgements and Dataset Source
+## 10. Acknowledgements and Dataset Source
 
 The dataset used in this project was obtained from the UCI Machine Learning Repository.
 
-Original dataset: https://archive.ics.uci.edu/dataset/1/abalone
+**Original dataset:** [Abalone Dataset – UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/1/abalone)
 
-Original research reference:
+**Original research reference:**
 
-Nash, W., Sellers, T., Talbot, S., Cawthorn, A. and Ford, W. (1994). The Population Biology of Abalone (Haliotis species) in Tasmania. I. Blacklip Abalone (H. rubra) from the North Coast and Islands of Bass Strait.
+Nash, W., Sellers, T., Talbot, S., Cawthorn, A. and Ford, W. (1994). *The Population Biology of Abalone (Haliotis species) in Tasmania. I. Blacklip Abalone (H. rubra) from the North Coast and Islands of Bass Strait.*
 
 The dataset was originally used for predicting the age of abalones from physical measurements.
